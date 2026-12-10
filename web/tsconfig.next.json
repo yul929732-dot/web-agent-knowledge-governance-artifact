@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "src/next/**/*",
+    "src/api/**/*",
+    "src/i18n/**/*",
+    "src/vite-env.d.ts"
+  ]
+}

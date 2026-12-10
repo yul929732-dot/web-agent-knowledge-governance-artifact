@@ -1,0 +1,16 @@
+Web Agent Knowledge Governance
+Copyright 2026 The Web Agent Knowledge Governance Authors
+
+This distribution includes or depends on the following third-party projects.
+Each project retains its own copyright and license; consult the upstream
+repository for the exact terms.
+
+- AgentLab 0.4.2
+- BrowserGym 0.14.3
+- BrowserGym-WorkArena 0.5.3
+- MiniWoB++ (the patch under configs/miniwob is derived from upstream commit
+  7fd85d71a4b60325c6585396ec4f48377d049838)
+- React, React DOM, Vite, Tailwind CSS, and the packages listed in
+  web/package-lock.json
+
+No third-party license is restated or replaced by this NOTICE.

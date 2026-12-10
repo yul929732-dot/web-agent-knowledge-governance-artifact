@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the accompanying demo paper."
+type: software
+title: "Evidence-Grounded Knowledge Governance for Web Agents"
+abstract: "A local console and evidence store for diagnosing, revising, validating, and activating operational knowledge used by long-running web agents."
+authors:
+  - family-names: "Liang"
+    given-names: "Yu"
+    affiliation: "Future Design School, Harbin Institute of Technology (Shenzhen), Shenzhen, China"
+  - family-names: "Li"
+    given-names: "Jiaying"
+    affiliation: "Future Design School, Harbin Institute of Technology (Shenzhen), Shenzhen, China"
+  - family-names: "Tong"
+    given-names: "Wangwang"
+    affiliation: "Future Design School, Harbin Institute of Technology (Shenzhen), Shenzhen, China"
+  - family-names: "Wang"
+    given-names: "Duyu"
+    affiliation: "Future Design School, Harbin Institute of Technology (Shenzhen), Shenzhen, China"
+version: "0.1.0"
+date-released: "2026-12-11"
+license: "Apache-2.0"
+repository-code: "https://github.com/yul929732-dot/web-agent-knowledge-governance-artifact"
+keywords:
+  - web agents
+  - knowledge governance
+  - operational knowledge
+  - evidence-grounded diagnosis
+  - paired validation

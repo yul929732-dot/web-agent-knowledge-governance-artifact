@@ -1,0 +1,327 @@
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/*
+  WKG Console 视觉系统
+  令牌来源于 Ardot 定稿（Graphite / Aqua 两套材质）。
+  底色与字色全部低彩度；唯一暖色 accent 只用于「指针 / 选中 / 正在发生」。
+*/
+
+:root {
+  --app-bg: #0e1114;
+  --app-bg-deep: #0b1013;
+  --app-panel: #14191d;
+  --app-panel-2: #1a2025;
+  --app-line: #2c3034;
+  --app-line-soft: #23272b;
+  --app-track: #22252a;
+  --app-text: #e7e8ea;
+  --app-dim: #9ca1a6;
+  --app-faint: #8a9096;
+  --app-accent: #bca87f;
+  --app-accent-soft: #8f8163;
+  --app-ok: #7f9c8c;
+  --app-warn: #ae9072;
+  --app-bad: #a17a72;
+  --app-unknown: #75797e;
+  --app-glow: rgba(188, 168, 127, 0.14);
+  --app-glass: transparent;
+
+  /* sheet 深度体系：悬浮卡片的三层阴影 + 顶部高光 */
+  --sheet-radius: 14px;
+  --sheet-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 1px 2px rgba(0, 0, 0, 0.24),
+    0 12px 36px rgba(0, 0, 0, 0.32);
+  --inset-shadow:
+    inset 0 1px 3px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  color-scheme: dark;
+}
+
+[data-material="aqua"] {
+  --app-bg: #0d1721;
+  --app-bg-deep: #0a121a;
+  --app-panel: rgba(255, 255, 255, 0.055);
+  --app-panel-2: rgba(255, 255, 255, 0.085);
+  --app-line: rgba(255, 255, 255, 0.14);
+  --app-line-soft: rgba(255, 255, 255, 0.07);
+  --app-track: rgba(255, 255, 255, 0.06);
+  --app-text: #f2f5f8;
+  --app-dim: #b8c3cd;
+  --app-faint: #9aa7b3;
+  --app-accent: #a9c1d2;
+  --app-accent-soft: #7c93a4;
+  --app-ok: #96bfac;
+  --app-warn: #cfb191;
+  --app-bad: #c0938c;
+  --app-unknown: #7e8996;
+  --app-glow: rgba(150, 191, 236, 0.18);
+  --app-glass: saturate(150%) blur(26px);
+  /* Aqua 的 sheet：更亮的内侧高光 + 冷调环境光 */
+  --sheet-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 24px rgba(150, 191, 236, 0.03), 0 2px 6px rgba(3, 8, 14, 0.22),
+    0 18px 48px rgba(3, 8, 14, 0.34);
+}
+
+@theme inline {
+  --font-sans:
+    "SF Pro Text", "Helvetica Neue", "PingFang SC", "Noto Sans SC", system-ui,
+    sans-serif;
+  --font-display:
+    "SF Pro Display", "Helvetica Neue", "PingFang SC", "Noto Sans SC",
+    system-ui, sans-serif;
+  --font-mono:
+    "SF Mono", "JetBrains Mono", "SFMono-Regular", ui-monospace, monospace;
+
+  --color-bg: var(--app-bg);
+  --color-bg-deep: var(--app-bg-deep);
+  --color-panel: var(--app-panel);
+  --color-panel-2: var(--app-panel-2);
+  --color-line: var(--app-line);
+  --color-line-soft: var(--app-line-soft);
+  --color-track: var(--app-track);
+  --color-text: var(--app-text);
+  --color-dim: var(--app-dim);
+  --color-faint: var(--app-faint);
+  --color-accent: var(--app-accent);
+  --color-accent-soft: var(--app-accent-soft);
+  --color-ok: var(--app-ok);
+  --color-warn: var(--app-warn);
+  --color-bad: var(--app-bad);
+  --color-unknown: var(--app-unknown);
+}
+
+@layer base {
+  .wkg *,
+  .wkg *::before,
+  .wkg *::after {
+    box-sizing: border-box;
+  }
+  .wkg h1,
+  .wkg h2,
+  .wkg h3,
+  .wkg p,
+  .wkg figure {
+    margin: 0;
+  }
+  .wkg ul,
+  .wkg ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .wkg button {
+    background: none;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    font: inherit;
+    color: inherit;
+    text-align: inherit;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    transition:
+      background-color 0.16s var(--ease-out),
+      color 0.16s var(--ease-out),
+      transform 0.12s var(--ease-out);
+  }
+  .wkg button:active {
+    transform: scale(0.985);
+  }
+  /* 悬停发热（Bencho heat-word）：指针下的文字轻微发亮 */
+  .wkg .heat:hover {
+    text-shadow: 0 0 10px var(--app-glow);
+  }
+  .wkg svg {
+    display: block;
+  }
+  .wkg code,
+  .wkg pre {
+    font-family: var(--font-mono);
+  }
+  .wkg ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .wkg ::-webkit-scrollbar-thumb {
+    background: var(--app-line);
+    border-radius: 4px;
+  }
+  .wkg ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+.wkg {
+  min-height: 100vh;
+  background: var(--app-bg);
+  color: var(--app-text);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "tnum" 1;
+}
+
+.wkg[data-material="aqua"] {
+  background:
+    radial-gradient(
+      1000px 520px at 4% -14%,
+      rgba(102, 162, 206, 0.72),
+      transparent 64%
+    ),
+    radial-gradient(
+      860px 480px at 98% 2%,
+      rgba(96, 118, 176, 0.6),
+      transparent 66%
+    ),
+    radial-gradient(
+      1200px 720px at 40% 120%,
+      rgba(44, 112, 136, 0.62),
+      transparent 70%
+    ),
+    linear-gradient(180deg, #0c1620 0%, #0a1119 100%);
+  background-attachment: fixed;
+}
+
+/* ── 悬浮卡片体系：区域不再是贯穿全屏的硬边框，而是有呼吸位的圆角浮层 ── */
+.wkg .sheet {
+  background: var(--app-panel);
+  border: 1px solid var(--app-line-soft);
+  border-radius: var(--sheet-radius);
+  box-shadow: var(--sheet-shadow);
+}
+
+.wkg[data-material="aqua"] .sheet {
+  backdrop-filter: var(--app-glass);
+  -webkit-backdrop-filter: var(--app-glass);
+}
+
+/* 顶栏：浮层化，不再贴边 */
+.wkg .sheet-bar {
+  background: var(--app-panel);
+  border: 1px solid var(--app-line-soft);
+  border-radius: 11px;
+  box-shadow: var(--sheet-shadow);
+}
+
+.wkg[data-material="aqua"] .sheet-bar {
+  backdrop-filter: var(--app-glass);
+  -webkit-backdrop-filter: var(--app-glass);
+}
+
+/* 内凹面板：轨迹区像仪器面板一样嵌在 sheet 里 */
+.wkg .inset-panel {
+  background: color-mix(in oklab, var(--app-track) 55%, var(--app-bg));
+  border: 1px solid var(--app-line-soft);
+  border-radius: 10px;
+  box-shadow: var(--inset-shadow);
+}
+
+/* 骨架扫光：一条柔光带缓慢横移，而不是整块闪烁 */
+.wkg .shimmer {
+  position: relative;
+  overflow: hidden;
+  background: var(--app-track);
+}
+.wkg .shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in oklab, var(--app-text) 7%, transparent) 50%,
+    transparent 80%
+  );
+  animation: wkg-shimmer 2.4s var(--ease-in-out) infinite;
+}
+@keyframes wkg-shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* 「正在发生」的状态点：呼吸光晕，代替生硬的透明度闪 */
+.wkg .pulse-dot {
+  animation: wkg-pulse 2.2s var(--ease-in-out) infinite;
+}
+@keyframes wkg-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 var(--app-glow);
+  }
+  50% {
+    box-shadow: 0 0 0 5px transparent;
+  }
+}
+
+@keyframes wkg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.wkg[data-material="aqua"] aside,
+.wkg[data-material="aqua"] .panel-surface {
+  background: var(--app-panel);
+  backdrop-filter: var(--app-glass);
+  -webkit-backdrop-filter: var(--app-glass);
+}
+
+.wkg ::selection {
+  background: var(--app-accent);
+  color: #12100c;
+}
+
+.wkg :focus-visible {
+  outline: 1px solid var(--app-accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.wkg .num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+}
+
+.wkg .label {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--app-faint);
+  font-family: var(--font-mono);
+}
+
+.wkg .prose {
+  max-width: 40em;
+  line-height: 1.75;
+  color: var(--app-dim);
+}
+
+.wkg .panel-surface {
+  background: var(--app-panel);
+  backdrop-filter: var(--app-glass);
+  -webkit-backdrop-filter: var(--app-glass);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wkg *,
+  .wkg *::before,
+  .wkg *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

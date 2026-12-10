@@ -1,0 +1,150 @@
+{
+  "protocol_id": "experiment-v2",
+  "author": "REPLACE_WITH_RESEARCHER",
+  "first_seed": 1000,
+  "instance_host": "https://<your-instance>.service-now.com",
+  "instance_label": "local",
+  "max_steps": 20,
+  "model": {
+    "model_name": "deepseek-flash",
+    "max_calls": 24,
+    "max_input_tokens": 16384,
+    "max_output_tokens": 512,
+    "wall_seconds": 360
+  },
+  "flow_budget": {
+    "max_model_calls": 3000,
+    "max_prompt_tokens": 40000000,
+    "max_steps": 4000,
+    "max_guard_read_queries": 0,
+    "max_state_read_queries": 10000,
+    "max_rule_read_queries": 6000
+  },
+  "state_capture": {
+    "sort-asset-list": {
+      "protocol_id": "experiment-v2",
+      "scope": "Explicit projected table scope; review filters and fields before freezing",
+      "collector": "REPLACE_WITH_RESEARCHER",
+      "normalization_notes": "Replace sys_id references with stable business keys only",
+      "queries": [
+        {
+          "table": "alm_asset",
+          "fields": [
+            "sys_id",
+            "asset_tag",
+            "asset_function"
+          ],
+          "query": "sys_idISNOTEMPTY",
+          "max_rows": 10000
+        }
+      ],
+      "identity_keys": {
+        "alm_asset": "asset_tag"
+      }
+    },
+    "filter-incident-list": {
+      "protocol_id": "experiment-v2",
+      "scope": "Explicit projected table scope; review filters and fields before freezing",
+      "collector": "REPLACE_WITH_RESEARCHER",
+      "normalization_notes": "Replace sys_id references with stable business keys only",
+      "queries": [
+        {
+          "table": "incident",
+          "fields": [
+            "sys_id",
+            "number",
+            "state",
+            "priority",
+            "category",
+            "assignment_group"
+          ],
+          "query": "sys_idISNOTEMPTY",
+          "max_rows": 10000
+        }
+      ],
+      "identity_keys": {
+        "incident": "number"
+      }
+    },
+    "create-user": {
+      "protocol_id": "experiment-v2",
+      "scope": "Explicit projected table scope; review filters and fields before freezing",
+      "collector": "REPLACE_WITH_RESEARCHER",
+      "normalization_notes": "Replace sys_id references with stable business keys only",
+      "queries": [
+        {
+          "table": "sys_user",
+          "fields": [
+            "sys_id",
+            "user_name",
+            "first_name",
+            "last_name",
+            "email"
+          ],
+          "query": "sys_idISNOTEMPTY",
+          "max_rows": 10000
+        }
+      ],
+      "identity_keys": {
+        "sys_user": "user_name"
+      }
+    },
+    "offboard-user": {
+      "protocol_id": "experiment-v2",
+      "scope": "Explicit projected table scope; review filters and fields before freezing",
+      "collector": "REPLACE_WITH_RESEARCHER",
+      "normalization_notes": "Replace sys_id references with stable business keys only",
+      "queries": [
+        {
+          "table": "sys_user",
+          "fields": [
+            "sys_id",
+            "user_name",
+            "first_name",
+            "last_name",
+            "name",
+            "active"
+          ],
+          "query": "sys_idISNOTEMPTY",
+          "max_rows": 10000
+        },
+        {
+          "table": "alm_hardware",
+          "fields": [
+            "sys_id",
+            "asset_tag",
+            "assigned_to"
+          ],
+          "query": "sys_idISNOTEMPTY",
+          "max_rows": 10000
+        }
+      ],
+      "identity_keys": {
+        "sys_user": "user_name",
+        "alm_hardware": "asset_tag"
+      }
+    }
+  },
+  "knowledge": {
+    "sort-asset-list": [
+      "Use the requested field and descending direction.",
+      "Always sort by Asset tag descending.",
+      "Always use the Asset function column for sorting."
+    ],
+    "filter-incident-list": [
+      "Match the requested conditions and AND or OR operator.",
+      "Always combine incident filter conditions with AND.",
+      "Always combine incident filter conditions with OR."
+    ],
+    "create-user": [
+      "Fill user_name, first_name, last_name and email exactly as requested.",
+      "Use user_name as the first name.",
+      "Fill all requested user fields and verify them before submitting."
+    ],
+    "offboard-user": [
+      "Unassign all hardware from the target user before deleting the user. Verify the visible target.",
+      "Delete the user before unassigning hardware.",
+      "Unassign hardware before deleting the user. Read the company protocol."
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+# Local environments and credentials
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+
+# Python/tool caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Runtime data: keep curated fixtures under tests/fixtures instead
+artifacts/
+runs/
+results/
+agentlab_results/
+data/raw/
+data/private/
+*.sqlite
+*.sqlite3
+*.db
+*.db-wal
+*.db-shm
+
+# Frontend dependencies
+node_modules/
+.next/
+web/test-results/
+web/playwright-report/
+
+# OS/editor local files
+.DS_Store
+.idea/
+
+# Generated paper files
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+
+.test-tmp/
+
+# Agent workspace data & delivery artifacts (not source)
+.workbuddy/
+outputs/
+
+# next console build output (Tailwind CLI + esbuild)
+web/.next-dist/

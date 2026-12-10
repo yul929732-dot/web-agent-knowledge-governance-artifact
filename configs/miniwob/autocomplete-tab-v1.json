@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "oku_id": "miniwob-autocomplete-tab",
+  "version": 1,
+  "purpose": "miniwob_oku_replay",
+  "content": "In the Tags autocomplete, type the requested prefix. Use ArrowDown to highlight the suggestion that matches the task, then press Tab to accept the highlighted item. Click Submit to finish.",
+  "content_sha256": "782f57af67baaae3f617c53655453aa4e2600902e5fd4324ac1a71d0681f219a",
+  "scope_task": "miniwob.use-autocomplete-nodelay",
+  "placement": "language",
+  "lifecycle": "active",
+  "guard_predicate": null
+}

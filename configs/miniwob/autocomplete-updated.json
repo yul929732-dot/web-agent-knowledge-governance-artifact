@@ -1,0 +1,31 @@
+{
+  "purpose": "miniwob_oku_replay",
+  "task_name": "miniwob.use-autocomplete-nodelay",
+  "seed": 65002,
+  "max_steps": 12,
+  "parse_attempts": 2,
+  "model": {
+    "model_name": "deepseek-flash",
+    "thinking": "disabled",
+    "temperature": 0.0,
+    "max_output_tokens": 512,
+    "request_timeout_seconds": 25.0,
+    "max_calls": 12,
+    "max_request_bytes": 65536,
+    "wall_seconds": 120.0
+  },
+  "knowledge": {
+    "enabled": true,
+    "path": "knowledge-snapshot.json"
+  },
+  "fixed_config": {
+    "widget_variant": "updated",
+    "widget_html_sha256": "2d1fc426cadb805e3ccd3beba5c3552ea73b7432d8db29b34d72b2c631ad573d",
+    "miniwob_commit": "7fd85d71a4b60325c6585396ec4f48377d049838",
+    "evaluation_mode": "workflow_success"
+  },
+  "source_config_sha256": "2d1fc426cadb805e3ccd3beba5c3552ea73b7432d8db29b34d72b2c631ad573d",
+  "fixed_config_sha256": "f0fee934781f70caca4591cd0683c3f54f19fcd0ceb12c0583b394887997e1c6",
+  "base_url_label": "miniwob-updated",
+  "state_capture_protocol_id": "miniwob-autocomplete-example"
+}

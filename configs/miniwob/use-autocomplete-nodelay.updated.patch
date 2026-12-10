@@ -1,0 +1,20 @@
+--- a/miniwob/html/miniwob/use-autocomplete-nodelay.html
++++ b/miniwob/html/miniwob/use-autocomplete-nodelay.html
+@@ -65,3 +65,17 @@
++
++// Updated widget: Tab leaves the field without accepting the highlighted suggestion.
++document.addEventListener('DOMContentLoaded', () => {
++  document.querySelector('#tags').addEventListener('keydown', event => {
++    if (event.key !== 'Tab' || event.shiftKey) return;
++    const input = $(event.target);
++    const widget = input.autocomplete('instance');
++    if (!widget.menu.active || !widget.menu.element.is(':visible')) return;
++    input.val(widget.term);
++    widget.close(event);
++    event.stopImmediatePropagation();
++  }, true);
++});
++
+ window.onload = function() {
+   core.startEpisode();
+ }

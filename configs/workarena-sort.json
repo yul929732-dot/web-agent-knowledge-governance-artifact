@@ -1,0 +1,29 @@
+{
+  "purpose": "workarena_connectivity",
+  "task_name": "workarena.servicenow.sort-asset-list",
+  "seed": 0,
+  "max_steps": 8,
+  "parse_attempts": 2,
+  "model": {
+    "model_name": "deepseek-flash",
+    "thinking": "disabled",
+    "temperature": 0,
+    "max_output_tokens": 512,
+    "request_timeout_seconds": 30,
+    "max_calls": 8,
+    "wall_seconds": 180
+  },
+  "fixed_config": {
+    "goal": "Sort the \"assets\" list by the following fields:\n - Asset function (descending)",
+    "sort_dirs": [
+      "desc"
+    ],
+    "sort_fields": [
+      "asset_function"
+    ]
+  },
+  "source_config_sha256": "0b11aea60d79385013f33d1d76279326720e435c47a8224992a3e0648d6c24d0",
+  "fixed_config_sha256": "3ba409b4da989e231301af29dcc4a410307155c2be9efcdf4125c96c9e0a542a",
+  "instance_host": "https://workarenapublic25.service-now.com",
+  "instance_label": "workarenapublic25"
+}

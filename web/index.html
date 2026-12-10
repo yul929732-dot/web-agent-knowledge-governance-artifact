@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WKG Console</title>
+    <script>
+      // 首屏前按 ?lang= / localStorage 设语言，避免英文默认下闪一帧中文标题。
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get("lang");
+          var l =
+            q === "zh" || q === "en" ? q : localStorage.getItem("wkg.lang");
+          if (l === "zh") {
+            document.documentElement.lang = "zh-CN";
+            document.title = "WKG 本地研究 Console";
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "kind": "genuine_derived_pair_result_not_raw_episode",
+  "source_phase": "asset-sort-menu-progress-replay",
+  "execution_commit": "ef44ddb20b25827581e98ea722a1943cf28206c2",
+  "source_pair_sha256": "8131a1d9269759d40d0431c17d30f2e27396c9cdc057002109efb10484f86614",
+  "source_pair_bytes": 3224,
+  "source_integrity": "main-agent read_back valid; independent narrow result review passed",
+  "raw_episodes_included": false,
+  "raw_transfer_status": "owner-local; not shared by this document",
+  "causal_isolation": "unverified",
+  "causal_effect": "unknown",
+  "promotion": "withheld",
+  "validated_golden_cases": 0
+}

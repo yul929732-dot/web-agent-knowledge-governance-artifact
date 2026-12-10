@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "purpose": "workarena_oku_replay",
+  "control": {
+    "run_id": "eb71384b65204beaa1340f3a69292cb1",
+    "episode_sha256": "de3bacc944413d150bbf20533b4dbf8c0be4f64b5454aadb7ebb8b665098a629",
+    "config_sha256": "be607b760250c8808f0893506c18b61094d64f99bb72c3a8d5fc22ece0ac057a",
+    "snapshot_sha256": "5d0220c44cf3e6ebe40eb9fc42fac271263f360b940762532a44171334bab3b8",
+    "configuration_sha256": "3bd5160861c10f9308ab61c5dcc9970865434043f46f2b4c47992e3b96541715",
+    "code_sha256": "ce06683a7af8ba16f252fb9fd660df6449ab1be7da6cb6f8a8fdb9a288e0e99e",
+    "agent_configuration_sha256": "ffc39491db24b9fedcead16bae8d05c662a5d6fc92486dc1ae30646a2c2ab90a",
+    "upstream_identity_sha256": "32472fb303cb88d5a779f75d82edc7c4a990d2a888d58b3dfd4bded8037c71bc",
+    "resources_confirmed": true,
+    "setup_confirmed": true,
+    "initially_unsolved": true,
+    "integrity_valid": true,
+    "status": "succeeded",
+    "evaluation": {
+      "reward": 1.0,
+      "terminated": true,
+      "truncated": false,
+      "steps": 4
+    },
+    "actual_requests": 4,
+    "exposure_confirmed": true,
+    "normal_native_end": true,
+    "state_sha256": "550a7068b9430d6d6aae844743e822b92f5e9d6b9f85a8103a84907f84c3cf91",
+    "state_truncated": false,
+    "initial_sort": [
+      "",
+      ""
+    ],
+    "observed_model_ids": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "treatment": {
+    "run_id": "5a6cfc3a8d0e4d0f8ffb012968de3f17",
+    "episode_sha256": "840e4572c3f6e87098301865b0f90260828276267900cfe7c78a762358cb2f6c",
+    "config_sha256": "d463164ca3caefbd125d6774bd6eeba2da6aaea230c336b0afab62dcf580615f",
+    "snapshot_sha256": "5d0220c44cf3e6ebe40eb9fc42fac271263f360b940762532a44171334bab3b8",
+    "configuration_sha256": "3bd5160861c10f9308ab61c5dcc9970865434043f46f2b4c47992e3b96541715",
+    "code_sha256": "ce06683a7af8ba16f252fb9fd660df6449ab1be7da6cb6f8a8fdb9a288e0e99e",
+    "agent_configuration_sha256": "ffc39491db24b9fedcead16bae8d05c662a5d6fc92486dc1ae30646a2c2ab90a",
+    "upstream_identity_sha256": "32472fb303cb88d5a779f75d82edc7c4a990d2a888d58b3dfd4bded8037c71bc",
+    "resources_confirmed": true,
+    "setup_confirmed": true,
+    "initially_unsolved": true,
+    "integrity_valid": true,
+    "status": "succeeded",
+    "evaluation": {
+      "reward": 1.0,
+      "terminated": true,
+      "truncated": false,
+      "steps": 4
+    },
+    "actual_requests": 4,
+    "exposure_confirmed": true,
+    "normal_native_end": true,
+    "state_sha256": "550a7068b9430d6d6aae844743e822b92f5e9d6b9f85a8103a84907f84c3cf91",
+    "state_truncated": false,
+    "initial_sort": [
+      "",
+      ""
+    ],
+    "observed_model_ids": [
+      "claude-haiku-5-5"
+    ]
+  },
+  "configuration_matched": true,
+  "observed_state_match": "matched",
+  "eligible_for_description": true,
+  "reasons": [],
+  "causal_isolation": "unverified",
+  "causal_effect": "unknown",
+  "governance_state": "WATCH",
+  "cost_usd": null,
+  "limitations": [
+    "One fixed-order pilot is not a statistical or noninferiority experiment",
+    "Visible-page observations do not freeze the shared instance",
+    "Provider model aliases do not identify immutable model weights",
+    "This pilot neither validates REVISE nor authorizes promotion"
+  ]
+}

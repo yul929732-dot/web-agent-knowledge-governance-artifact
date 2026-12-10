@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "oku_id": "confirm-button",
+  "version": 1,
+  "purpose": "engineering_smoke",
+  "content": "Use the current accessibility tree to find the Confirm button and click its current bid once. Do not reuse a bid from another page.",
+  "content_sha256": "d4f432294b56c9d5324ec4558b93641a3a1569a3161c7fc046b1fd44a0b265c3",
+  "scope_task": "wkg.click-confirm",
+  "placement": "language"
+}

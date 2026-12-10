@@ -1,0 +1,20 @@
+{
+  "purpose": "engineering_smoke",
+  "task_name": "wkg.click-confirm",
+  "seed": 0,
+  "max_steps": 4,
+  "parse_attempts": 2,
+  "model": {
+    "model_name": "deepseek-flash",
+    "thinking": "disabled",
+    "temperature": 0,
+    "max_output_tokens": 512,
+    "request_timeout_seconds": 30,
+    "max_calls": 8,
+    "wall_seconds": 180
+  },
+  "knowledge": {
+    "enabled": false,
+    "path": "knowledge/confirm-v1.json"
+  }
+}

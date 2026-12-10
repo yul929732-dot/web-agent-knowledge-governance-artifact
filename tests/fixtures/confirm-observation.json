@@ -1,0 +1,35 @@
+{
+  "chat_messages": [
+    {
+      "role": "assistant",
+      "timestamp": 1791080983.637793,
+      "message": "Hi! I am your UI assistant, I can perform web tasks for you. What can I help you with?"
+    },
+    {
+      "role": "user",
+      "timestamp": 1791080983.647542,
+      "message": "Click the Confirm button once."
+    }
+  ],
+  "goal": "Click the Confirm button once.",
+  "url": "about:blank",
+  "open_pages_urls": [
+    "about:blank"
+  ],
+  "open_pages_titles": [
+    "Engineering smoke"
+  ],
+  "last_action": "",
+  "last_action_error": "",
+  "dom_txt": "<html bid=\"0\" lang=\"en\" visible=\"\">\n <head bid=\"1\">\n  <title bid=\"2\">\n   Engineering smoke\n  </title>\n </head>\n <body bid=\"3\" visible=\"\">\n  <h1 bid=\"4\" visible=\"\">\n   Local engineering task\n  </h1>\n  <button bid=\"5\" clickable=\"\" onclick=\"document.querySelector('#result').textContent='CONFIRMED'\" value=\"\" visible=\"\">\n   Confirm\n  </button>\n  <p bid=\"6\" id=\"result\" visible=\"\">\n   Waiting\n  </p>\n </body>\n</html>\n",
+  "axtree_txt": "RootWebArea 'Engineering smoke', focused\n\t[4] heading 'Local engineering task', visible\n\t[5] button 'Confirm', clickable, visible\n\t[6] paragraph '', visible\n\t\tStaticText 'Waiting'",
+  "pruned_html": "<head bid=\"1\">\n <title bid=\"2\">\n  Engineering smoke\n </title>\n</head>\n<h1 bid=\"4\" visible=\"\">\n Local engineering task\n</h1>\n<button bid=\"5\" clickable=\"\" onclick=\"document.querySelector('#result').textContent='CONFIRMED'\" value=\"\" visible=\"\">\n Confirm\n</button>\n<p bid=\"6\" id=\"result\" visible=\"\">\n Waiting\n</p>\n",
+  "focused_element_bid": "3",
+  "goal_object": [
+    {
+      "type": "text",
+      "text": "Click the Confirm button once."
+    }
+  ],
+  "active_page_index": 0
+}
