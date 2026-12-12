@@ -85,7 +85,7 @@ raw trace.
 ## Data boundaries
 
 - The repository does not contain raw episodes, SQLite databases, browser screenshots, ServiceNow records, or account credentials.
-- `execution_commit` in the provenance points to the private development repository and does not resolve here; use the artifact hashes and the paper instead.
+- `execution_commit` in the provenance points to the our private development repository and does not resolve here; use the artifact hashes and the paper instead.
 - Running real WorkArena tasks requires your own instance and model key in `.env`. No credentials are included.
 
 ## Known limitations
