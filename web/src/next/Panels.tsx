@@ -41,6 +41,10 @@ export function PairView({
   }
 
   const r = pair.result;
+  const record = pair as Pair & { comparison_status?: string };
+  const codeSha = (
+    pair.provenance as unknown as { code_sha256?: string }
+  ).code_sha256;
   const control = r.control;
   const treatment = r.treatment ?? null;
   const eligible = r.eligible_for_description;
@@ -70,13 +74,17 @@ export function PairView({
   return (
     <section className="flex flex-col gap-5">
       <Header title="pair.title" body="pair.bodyLong" />
+      <p className="prose text-[12px]" style={{ color: "var(--app-faint)" }}>
+        Single diagnostic comparison; the later version validation is in Review.
+      </p>
 
       <div
         className="num flex flex-wrap items-center gap-x-5 gap-y-1 text-[10px]"
         style={{ color: "var(--app-faint)" }}
       >
-        <span>provenance {pair.provenance.source_phase}</span>
-        <span>commit {pair.provenance.execution_commit.slice(0, 8)}</span>
+        <span>record {pair.comparison_type}</span>
+        <span>status {record.comparison_status ?? "unknown"}</span>
+        <span>code {codeSha ? codeSha.slice(0, 8) : "unavailable"}</span>
         <span>import {pair.import_integrity.status}</span>
         <span>config_matched {String(r.configuration_matched)}</span>
         <span>observed_state {r.observed_state_match}</span>
@@ -213,12 +221,17 @@ export function PairView({
             </span>
           </div>
           <div className="flex flex-col gap-1.5">
-            <span className="label">GOVERNANCE STATE</span>
+            <span className="label">DIAGNOSTIC RESULT</span>
             <span
               className="num text-[17px]"
-              style={{ color: "var(--app-accent)" }}
+              style={{
+                color:
+                  record.comparison_status === "failed"
+                    ? "var(--app-bad)"
+                    : "var(--app-accent)",
+              }}
             >
-              {r.governance_state}
+              {record.comparison_status ?? "unknown"}
             </span>
           </div>
           <div className="flex flex-col gap-1.5">
@@ -556,7 +569,11 @@ export function KnowledgeView({
           <p
             className="pt-4 text-[12px] leading-[1.7]"
             data-raw
-            style={{ color: "var(--app-text)" }}
+            style={{
+              color: "var(--app-text)",
+              overflowWrap: "anywhere",
+              wordBreak: "break-word",
+            }}
           >
             {shown.content}
           </p>
@@ -663,10 +680,8 @@ export function KnowledgeView({
                     data-raw
                     style={{
                       color: isActive ? "var(--app-text)" : "var(--app-dim)",
-                      display: "-webkit-box",
-                      WebkitLineClamp: 2,
-                      WebkitBoxOrient: "vertical",
-                      overflow: "hidden",
+                      overflowWrap: "anywhere",
+                      wordBreak: "break-word",
                     }}
                   >
                     {row.content}
@@ -817,7 +832,8 @@ export function ReviewView({
     {
       label: "review.req.isolation",
       value: pair?.result.causal_isolation ?? "unknown",
-      state: "unknown",
+      state:
+        (pair?.result.causal_isolation as string) === "verified" ? "recorded" : "unknown",
       note: "review.req.noteIsolation",
     },
     {

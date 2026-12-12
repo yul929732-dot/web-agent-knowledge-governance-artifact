@@ -5,7 +5,7 @@ import type { Key } from "./dict.zh";
  * 规则：sentence case、不用缩写、不用 we/you、ASCII 标点、美式拼写。
  */
 export const en: Record<Key, string> = {
-  "app.title": "WKG Console",
+  "app.title": "GuideKeeper",
 
   "nav.run.label": "Runs",
   "nav.run.hint": "Execution and evidence",
@@ -21,7 +21,7 @@ export const en: Record<Key, string> = {
 
   "topbar.sample": "sample data",
   "topbar.sampleTitle":
-    "Backend not connected. Showing sample data with the same schema as real records.",
+    "Backend not connected. Showing the Study 1 autocomplete sample.",
   "topbar.material": "Material",
   "topbar.replay": "Replay trace",
   "lang.aria": "Language",

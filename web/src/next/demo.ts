@@ -24,28 +24,26 @@ const iso = (minutesAgo: number) =>
   new Date(now - minutesAgo * 60_000).toISOString();
 const hash = (ch: string) => ch.repeat(64).slice(0, 64);
 
-const OKU = "oku.sort-asset-list.ordering";
-const RUN_ON = "5a6cfc3a8d0e4d0f8ffb012968de3f17";
-const RUN_OFF = "eb71384b2c7a4f19a0d55e6b31c0f8a2";
+const OKU = "miniwob-autocomplete-tab";
+const RUN_ON = "db43c3d00c2c400eba82a6a373589416";
+const RUN_OFF = "61e2fa19df1f4da88edfd336acc227fc";
 const RUN_ERR = "7f21c0de93b14a2e8c6f5d0a1b2c3d4e";
 const RUN_GUARD = "a91f0c22e5d34b7f9a8c1e2d3f4a5b6c";
 const RUN_SINGLE = "b04c9e17f2a34c8d9e0f1a2b3c4d5e6f";
-const PAIR_ID = `pair_${hash("4")}`;
+const PAIR_ID = "pair_65c0628b93cc7aa9665948ae4475e3feaccfac9ed9e019e588c32146677833fa";
 const CAND_1 = `candidate_${hash("1")}`;
-const CAND_2 = `candidate_${hash("2")}`;
 const DEC_REJECT = "dec-7a31";
-const DEC_INIT = "dec-initialize-v3";
 
 export const demoRuns: RunSummary[] = [
   {
     run_id: RUN_ON,
-    status: "succeeded",
+    status: "task_failed",
     phase: "terminal",
     source: "imported",
     created_at: iso(12),
     condition: "K-on",
     pair_id: PAIR_ID,
-    reward: 1,
+    reward: 0,
   },
   {
     run_id: RUN_OFF,
@@ -90,8 +88,8 @@ export const demoRuns: RunSummary[] = [
 ];
 
 export const demoTasks: Record<string, string> = {
-  [RUN_ON]: "workarena.servicenow.sort-asset-list",
-  [RUN_OFF]: "workarena.servicenow.sort-asset-list",
+  [RUN_ON]: "miniwob.use-autocomplete-nodelay",
+  [RUN_OFF]: "miniwob.use-autocomplete-nodelay",
   [RUN_ERR]: "workarena.servicenow.filter-incident-list",
   [RUN_GUARD]: "workarena.servicenow.offboard-user",
   [RUN_SINGLE]: "workarena.servicenow.create-user",
@@ -354,12 +352,12 @@ const failedEvents: PublicEvent[] = [
 export const demoSnapshot: KnowledgeVersion = {
   schema_version: 1,
   oku_id: OKU,
-  version: 3,
-  purpose: "workarena_oku_replay",
+  version: 1,
+  purpose: "miniwob_oku_replay",
   content:
-    "Order by license type, then filename. Ties go to the most recently modified file. Scope is fixed to sort-asset-list.",
-  content_sha256: hash("c"),
-  scope_task: "workarena.servicenow.sort-asset-list",
+    "In the Tags autocomplete, use ArrowDown to highlight the suggestion that matches the task, then press Tab to accept it.",
+  content_sha256: "782f57af67baaae3f617c53655453aa4e2600902e5fd4324ac1a71d0681f219a",
+  scope_task: "miniwob.use-autocomplete-nodelay",
   placement: "language",
   lifecycle: "active",
   guard_predicate: null,
@@ -376,8 +374,13 @@ function demoEpisode(
     episode: {
       schema_version: 2,
       run_id: runId,
-      purpose: "workarena_oku_replay",
-      status: reward === null ? "budget_exceeded" : "succeeded",
+      purpose: "miniwob_oku_replay",
+      status:
+        runId === RUN_ON
+          ? "task_failed"
+          : reward === null
+            ? "budget_exceeded"
+            : "succeeded",
       evaluation: { reward, terminated: true, truncated: false, steps: 4 },
       knowledge_selection: {
         available,
@@ -428,11 +431,18 @@ function demoJob(summary: RunSummary): Job {
 }
 
 /** StepView 形状与 runtime/steps.py export_steps 一致；demo 不带截图。 */
-function step(id: number, action: string, reward: number | null): StepView {
+function step(
+  id: number,
+  action: string,
+  reward: number | null,
+  observation?: string,
+): StepView {
   return {
     step_id: id,
     action,
-    observation: `axtree snapshot for step ${id}: page body with asset table and sort controls (demo text)`,
+    observation:
+      observation ??
+      `axtree snapshot for step ${id}: autocomplete field with the country suggestions`,
     evaluation:
       reward === null
         ? null
@@ -443,16 +453,16 @@ function step(id: number, action: string, reward: number | null): StepView {
 
 export const demoSteps: Record<string, StepView[]> = {
   [RUN_ON]: [
-    step(0, "click [button] 'Sort' (ascending)", 0),
-    step(1, "fill [input] 'License Type' with 'perpetual'", 0),
-    step(2, "click [button] 'Apply Sort'", 0),
-    step(3, "click [button] 'Save'", 1),
+    step(0, "click [input] 'Tags'", 0, "autocomplete field focused"),
+    step(1, "type 'So'", 0, "menu shows Solomon Islands / Somalia / South Africa / South Sudan"),
+    step(2, "press Tab on the highlighted suggestion", 0, "menu dismissed; field still contains 'So'"),
+    step(3, "submit the field", 0, "submitted 'So'; task failed"),
   ],
   [RUN_OFF]: [
-    step(0, "click [button] 'Sort' (ascending)", 0),
-    step(1, "fill [input] 'Name' with 'alpha'", 0),
-    step(2, "click [button] 'Apply Sort'", 0),
-    step(3, "click [button] 'Save'", 1),
+    step(0, "click [input] 'Tags'", 0, "autocomplete field focused"),
+    step(1, "type 'So'", 0, "menu shows Solomon Islands / Somalia / South Africa / South Sudan"),
+    step(2, "click the matching suggestion", 0, "field contains 'South Africa'"),
+    step(3, "submit the field", 1, "submitted 'South Africa'; task succeeded"),
   ],
   [RUN_ERR]: [
     step(0, "click [a] 'Incidents'", null),
@@ -525,39 +535,43 @@ const side = (
   observed_model_ids: [],
 });
 
-export const demoPair: Pair = {
+export const demoPair = {
   pair_id: PAIR_ID,
   comparison_type: "knowledge_on_off",
+  comparison_status: "failed",
   imported_at: iso(12),
   result: {
     schema_version: 1,
-    purpose: "workarena_oku_replay",
-    control: side(RUN_OFF, 1, 4, false),
-    treatment: side(RUN_ON, 1, 4, true),
+    purpose: "miniwob_oku_replay",
+    control: side(RUN_OFF, 1, 6, false),
+    treatment: side(RUN_ON, 0, 6, true),
     configuration_matched: true,
     observed_state_match: "matched",
     eligible_for_description: true,
     reasons: [],
-    causal_isolation: "unverified",
-    causal_effect: "unknown",
-    governance_state: "WATCH",
+    causal_isolation: "verified",
+    causal_effect: "not_supported",
+    governance_state: "diagnostic",
     cost_usd: null,
     limitations: [
-      "Isolation is unverified: the two runs are not replays of the same instance.",
+      "Paired diagnostic comparison; comparison criteria were not met.",
     ],
   },
   provenance: {
-    kind: "genuine_derived_pair_result_not_raw_episode",
-    source_phase: "research",
-    execution_commit: hash("a").slice(0, 40),
-    source_pair_sha256: hash("7"),
-    source_pair_bytes: 48213,
+    kind: "derived_from_research_comparison",
+    source_phase: "study1_miniwob",
+    execution_commit: "unavailable",
+    code_sha256:
+      "fe05a3a1448fa80b87c0070be50da96876b05587b76640cfd1520442b52179b2",
+    source_pair_sha256:
+      "65c0628b93cc7aa9665948ae4475e3feaccfac9ed9e019e588c32146677833fa",
+    source_pair_bytes: 0,
     source_integrity: "valid",
     raw_episodes_included: false,
-    raw_transfer_status: "withheld",
-    causal_isolation: "unverified",
-    causal_effect: "unknown",
-    promotion: "withheld",
+    raw_transfer_status: "not_included",
+    causal_isolation: "verified",
+    causal_effect: "not_supported",
+    promotion: "not_applicable",
     validated_golden_cases: 0,
   },
   import_integrity: {
@@ -581,33 +595,30 @@ export const demoPair: Pair = {
     integrity: { status: "valid", reasons: [] },
     episode_url: "https://evidence.example/imported/5a6c/episode.json",
   },
-} as unknown as Pair;
+} as unknown as Pair & { comparison_status: string };
 
 export const demoVersions: Version[] = [
   {
     knowledge: {
       ...demoSnapshot,
       version: 1,
-      lifecycle: "retired",
-      content: "Order by license, then name.",
-      content_sha256: hash("1"),
+      lifecycle: "active",
+      content:
+        "In the Tags autocomplete, use ArrowDown to highlight the suggestion that matches the task, then press Tab to accept it.",
+      content_sha256: "782f57af67baaae3f617c53655453aa4e2600902e5fd4324ac1a71d0681f219a",
     },
-    registered_at: iso(60 * 24 * 41),
+    registered_at: iso(60 * 24 * 6),
   },
   {
     knowledge: {
       ...demoSnapshot,
       version: 2,
-      lifecycle: "retired",
+      lifecycle: "active",
       content:
-        "Added duplicate-name handling, but left the sort direction unspecified.",
-      content_sha256: hash("2"),
+        "Type the requested prefix into Tags. Click the suggestion that matches the full task, including the requested ending. Then click Submit.",
+      content_sha256: "eac7a0ec30ed93c9512c62d52a086e85fb9fa7c57babf278f758bf9357e347ae",
     },
-    registered_at: iso(60 * 24 * 25),
-  },
-  {
-    knowledge: demoSnapshot,
-    registered_at: iso(60 * 24 * 4),
+    registered_at: iso(60 * 24 * 2),
   },
 ] as unknown as Version[];
 
@@ -633,40 +644,94 @@ export const demoDecision: Decision = {
 } as unknown as Decision;
 
 export const demoDecisions: Decision[] = [
-  demoDecision,
   {
-    ...demoDecision,
-    decision_id: DEC_INIT,
-    created_at: iso(60 * 24 * 4),
+    decision_id: "study1-activate-v2",
+    oku_id: OKU,
+    created_at: iso(120),
     request: {
-      operation_id: DEC_INIT,
+      operation_id: "study1-activate-v2",
+      action: "activate",
+      actor: "Duyu Wang",
+      reason:
+        "Paired validation passed on Pool B; activate revised Click guidance.",
+      expected_revision: 1,
+      candidate_id: CAND_1,
+      target_version: null,
+      basis: "research_validation",
+      validation_id:
+        "validation_d707107f0628d295cc1357c1d8d719840795be88ef6a2a92da3f86a2e07b7ed2",
+    },
+    previous_version: 1,
+    selected_version: 2,
+    resulting_revision: 2,
+  },
+  {
+    decision_id: "init-v1",
+    oku_id: OKU,
+    created_at: iso(60 * 24 * 6),
+    request: {
+      operation_id: "init-v1",
       action: "initialize",
-      actor: "researcher",
-      reason: "Selected v3 as the first active version.",
+      actor: "Duyu Wang",
+      reason: "Initialize Study 1 baseline K0 (v1).",
       expected_revision: 0,
       candidate_id: null,
-      target_version: 3,
+      target_version: 1,
       basis: "baseline_selection",
       validation_id: null,
     },
     previous_version: null,
-    selected_version: 3,
+    selected_version: 1,
     resulting_revision: 1,
-  } as unknown as Decision,
-];
+  },
+  {
+    decision_id: "study1-revise-rollback-v1",
+    oku_id: OKU,
+    created_at: iso(60),
+    request: {
+      operation_id: "study1-revise-rollback-v1",
+      action: "rollback",
+      actor: "Duyu Wang",
+      reason: "Verify human-directed rollback to v1.",
+      expected_revision: 2,
+      candidate_id: null,
+      target_version: 1,
+      basis: "restore",
+      validation_id: null,
+    },
+    previous_version: 2,
+    selected_version: 1,
+    resulting_revision: 3,
+  },
+] as unknown as Decision[];
 
 /** ActiveSelection 的 decision 必须是当前生效指针的收据；reject 不能作为指针决定。 */
 export const demoActive: ActiveSelection = {
   pointer: {
     oku_id: OKU,
-    version: 3,
+    version: 1,
     content_sha256: demoSnapshot.content_sha256,
-    revision: 1,
-    decision_id: DEC_INIT,
+    revision: 3,
+    decision_id: "study1-revise-rollback-v1",
   },
   knowledge: demoSnapshot,
-  decision: demoDecisions[1],
+  decision: demoDecisions[2],
 } as unknown as ActiveSelection;
+
+export const demoActiveV2: ActiveSelection = {
+  pointer: {
+    oku_id: OKU,
+    version: 2,
+    content_sha256:
+      "eac7a0ec30ed93c9512c62d52a086e85fb9fa7c57babf278f758bf9357e347ae",
+    revision: 2,
+    decision_id: "study1-activate-v2",
+  },
+  knowledge: demoVersions[1].knowledge,
+  decision: demoDecisions[0],
+} as unknown as ActiveSelection;
+
+export const demoDecisionsV2: Decision[] = [demoDecisions[0], demoDecisions[1]];
 
 const rationale = (index: number, code: string, text: string) => ({
   sentence_index: index,
@@ -686,87 +751,52 @@ const rationale = (index: number, code: string, text: string) => ({
 
 export const demoCandidates: Candidate[] = [
   {
-    candidate_id: CAND_1,
-    created_at: iso(30),
+    candidate_id:
+      "candidate_c816e1997f2ffb95931892677d8960f212af1ec11aab00fb881a8b556545bb64",
+    created_at: iso(150),
     proposal: {
       draft: {
         source: {
           oku_id: OKU,
-          version: 3,
-          purpose: "workarena_oku_replay",
-          scope_task: "workarena.servicenow.sort-asset-list",
-          content_sha256: demoSnapshot.content_sha256,
+          version: 1,
+          purpose: "miniwob_oku_replay",
+          scope_task: "miniwob.use-autocomplete-nodelay",
+          content_sha256:
+            "782f57af67baaae3f617c53655453aa4e2600902e5fd4324ac1a71d0681f219a",
         },
-        scope_task: "workarena.servicenow.sort-asset-list",
+        scope_task: "miniwob.use-autocomplete-nodelay",
         target_content:
-          "Order by license type, then filename. Ties go to the most recently modified file. Scope is fixed to sort-asset-list.",
-        target_content_sha256: demoSnapshot.content_sha256,
+          "Type the requested prefix into Tags. Click the suggestion that matches the full task, including the requested ending. Then click Submit.",
+        target_content_sha256:
+          "eac7a0ec30ed93c9512c62d52a086e85fb9fa7c57babf278f758bf9357e347ae",
         rationales: [
           rationale(
             0,
-            "unsupported_by_pair",
-            "The pair covers only the fixed-order pilot run. The ascending/descending extension has no independent evidence.",
+            "locally_invalid_scope_requires_revision",
+            "Revise autocomplete guidance from broken Tab confirmation to Click selection.",
           ),
         ],
         status: "draft_unvalidated",
       },
       pair_id: PAIR_ID,
-      research_evidence_ids: [],
-      policy_id: null,
-      target_placement: "language",
-      target_lifecycle: "active",
-      target_guard_predicate: null,
-      migrated_guidance: null,
-      generation_method: "diagnosis_draft",
-      generation_author: null,
-    },
-    status: "pending",
-    target_version: null,
-    decision_id: null,
-    evidence_status: "pair_reference_only",
-    validation_status: "insufficient_evidence",
-    validation_id: null,
-  },
-  {
-    candidate_id: CAND_2,
-    created_at: iso(58),
-    proposal: {
-      draft: {
-        source: {
-          oku_id: OKU,
-          version: 2,
-          purpose: "workarena_oku_replay",
-          scope_task: "workarena.servicenow.sort-asset-list",
-          content_sha256: hash("2"),
-        },
-        scope_task: "workarena.servicenow.sort-asset-list",
-        target_content:
-          "Check that the license field is not empty before submission.",
-        target_content_sha256: hash("e"),
-        rationales: [
-          rationale(
-            0,
-            "behavior_contradicted",
-            "The engineering smoke run contradicts this line for duplicate-name ordering.",
-          ),
-        ],
-        status: "draft_unvalidated",
-      },
-      pair_id: PAIR_ID,
-      research_evidence_ids: [],
-      policy_id: null,
+      research_evidence_ids: [
+        "comparison_65c0628b93cc7aa9665948ae4475e3feaccfac9ed9e019e588c32146677833fa",
+      ],
+      policy_id:
+        "policy_14d6c8af81f4a6552a8444f43bdf9f83ec4f7df87991f247f3bdf4d8f416b87f",
       target_placement: "language",
       target_lifecycle: "active",
       target_guard_predicate: null,
       migrated_guidance: null,
       generation_method: "human_authored",
-      generation_author: "researcher",
+      generation_author: "Duyu Wang",
     },
-    status: "rejected",
-    target_version: null,
-    decision_id: DEC_REJECT,
-    evidence_status: "engineering_only",
-    validation_status: "failed",
-    validation_id: null,
+    status: "activated",
+    target_version: 2,
+    decision_id: "study1-activate-v2",
+    evidence_status: "research_evidence",
+    validation_status: "passed",
+    validation_id:
+      "validation_d707107f0628d295cc1357c1d8d719840795be88ef6a2a92da3f86a2e07b7ed2",
   },
 ] as unknown as Candidate[];

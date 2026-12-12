@@ -9,8 +9,10 @@ import {
 
 import {
   demoActive,
+  demoActiveV2,
   demoCandidates,
   demoDecisions,
+  demoDecisionsV2,
   demoVersions,
 } from "./demo";
 
@@ -58,12 +60,15 @@ export function useGovernance(
       return;
     }
     if (mode === "demo") {
+      const asOfV2 =
+        new URLSearchParams(window.location.search).get("asof") === "v2";
+      const active = asOfV2 ? demoActiveV2 : demoActive;
       setState({
-        okuId: demoActive.pointer.oku_id,
-        okuIds: [demoActive.pointer.oku_id],
+        okuId: active.pointer.oku_id,
+        okuIds: [active.pointer.oku_id],
         versions: demoVersions,
-        active: demoActive,
-        decisions: demoDecisions,
+        active,
+        decisions: asOfV2 ? demoDecisionsV2 : demoDecisions,
         candidates: demoCandidates,
         loading: false,
         error: null,

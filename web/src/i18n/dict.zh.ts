@@ -3,7 +3,7 @@
  * 例外：按论文口径纠正的 5 条事实错误单独标注 paper-fix，交付时列出。
  */
 export const zh = {
-  "app.title": "WKG 本地研究 Console",
+  "app.title": "GuideKeeper 本地研究 Console",
 
   "nav.run.label": "运行",
   "nav.run.hint": "执行与证据",

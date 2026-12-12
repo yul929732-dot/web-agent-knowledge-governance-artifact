@@ -486,10 +486,10 @@ function TopBar({
   const { lang, setLang } = useLang();
   return (
     <header className="sheet-bar flex h-11 shrink-0 items-center gap-3 px-4">
-      <span className="text-[13px] font-semibold tracking-tight">wkg</span>
+      <span className="text-[13px] font-semibold tracking-tight">GuideKeeper</span>
       <span className="h-3.5 w-px" style={{ background: "var(--app-line)" }} />
       <span className="num text-[10px]" style={{ color: "var(--app-faint)" }}>
-        console / runs
+        operational knowledge
       </span>
       {run ? (
         <>
@@ -1050,6 +1050,10 @@ function Inspector({
               v={detail?.episode?.episode?.conformance ?? "unknown"}
             />
             <KvLine
+              k="conformance reason"
+              v={detail?.episode?.episode?.conformance_reason ?? "not_measured"}
+            />
+            <KvLine
               k="causal_effect"
               v={detail?.episode?.episode?.causal_effect ?? "unknown"}
             />
@@ -1103,7 +1107,7 @@ function Inspector({
             className="num text-[9px]"
             style={{ color: "var(--app-faint)" }}
           >
-            {mode === "live" ? "connected" : "sample data"}
+            {mode === "live" ? "connected" : "record view"}
           </span>
         </>
       )}

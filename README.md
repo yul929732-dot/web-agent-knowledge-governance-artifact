@@ -1,10 +1,12 @@
-# Web Agent Knowledge Governance
+# GuideKeeper
 
-Repository: `web-agent-knowledge-governance-artifact`
+Evidence-Grounded Knowledge Governance for Web Agents
 
-https://github.com/yul929732-dot/web-agent-knowledge-governance-artifact
+Repository: `guidekeeper`
 
-A local console for tracing how a web agent's operational knowledge is diagnosed,
+https://github.com/yul929732-dot/guidekeeper
+
+GuideKeeper is a local console for tracing how a web agent's operational knowledge is diagnosed,
 revised, and reactivated. It records the requests, observations, actions, and
 knowledge exposure behind each run; keeps knowledge versions immutable; and
 requires comparison, validation, and a human decision before a candidate becomes
@@ -77,7 +79,7 @@ raw trace.
 - `src/web_agent_governance/`: contracts, evidence store, governance, runtime adapters, API, and CLI.
 - `web/`: React console; English by default, with a Chinese toggle in the header.
 - `tests/`: offline unit and API tests; integration and browser tests are explicit opt-ins.
-- `docs/evidence/`: one derived pair result and its provenance record.
+- `docs/evidence/`: the WorkArena pair used as the CLI `import-pair` example; the bundled UI sample is the autocomplete record in `web/src/next/demo.ts`.
 - `docs/`: architecture, reproduction, API, data boundaries, and limitations.
 
 ## Data boundaries
@@ -88,7 +90,7 @@ raw trace.
 
 ## Known limitations
 
-- One descriptive K-on/K-off pair; both sides reached native reward 1 (four legal actions and five observations each). `causal_isolation=unverified`, `causal_effect=unknown`.
+- One diagnostic K-on/K-off pair for the autocomplete case; K-on failed and K-off succeeded on the same seed and initial state. The comparison is `failed` / `causal_effect=not_supported`; it is a record, not a causal claim.
 - Zero verified golden cases; we do not report a knowledge gain, non-inferiority, or a DELEGATE effect.
 - Model identifiers are runtime aliases, not frozen weights.
 - The bundled sample data is for interface demonstration only, not a research result.

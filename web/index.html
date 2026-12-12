@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WKG Console</title>
+    <title>GuideKeeper</title>
     <script>
       // 首屏前按 ?lang= / localStorage 设语言，避免英文默认下闪一帧中文标题。
       (function () {
@@ -13,7 +13,7 @@
             q === "zh" || q === "en" ? q : localStorage.getItem("wkg.lang");
           if (l === "zh") {
             document.documentElement.lang = "zh-CN";
-            document.title = "WKG 本地研究 Console";
+            document.title = "GuideKeeper 本地研究 Console";
           }
         } catch (e) {}
       })();
